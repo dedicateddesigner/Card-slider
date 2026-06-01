@@ -1,0 +1,220 @@
+/**
+ * Styling for Elementor Responsive Container Slider Addon
+ */
+
+/* 1. Main Wrapper & Layout Reset */
+.card-slider-widget-wrapper {
+	position: relative;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.card-slider-container {
+	width: 100%;
+	height: 100%;
+	position: relative;
+	overflow: hidden;
+	list-style: none;
+	padding: 0;
+	z-index: 1;
+}
+
+/* 2. Grid Fallback Mode (When Slider is Inactive on Desktop/Tablet/Mobile) */
+.card-slider-container.slider-inactive {
+	overflow: visible;
+}
+
+.card-slider-container.slider-inactive > .swiper-wrapper {
+	display: grid !important;
+	grid-template-columns: repeat(var(--grid-cols, 4), 1fr) !important;
+	gap: var(--grid-gap, 20px) !important;
+	flex-wrap: wrap !important;
+	transform: none !important;
+	width: 100% !important;
+}
+
+.card-slider-container.slider-inactive > .swiper-wrapper > .swiper-slide {
+	width: 100% !important;
+	margin-right: 0 !important;
+	height: auto !important;
+	flex-shrink: 1 !important;
+}
+
+/* 3. Slide Content Rendering and Toggle */
+.card-slider-slide {
+	position: relative;
+	box-sizing: border-box;
+	height: auto;
+	transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+
+/* Slide hover micro-animation */
+.card-slider-slide:hover {
+	transform: translateY(-4px);
+}
+
+.nested-slide-content,
+.template-slide-content {
+	width: 100%;
+	height: 100%;
+}
+
+/* Toggles based on selected type */
+.card-slider-slide[data-slide-type="nested"] .template-slide-content {
+	display: none !important;
+}
+
+.card-slider-slide[data-slide-type="nested"] .nested-slide-content {
+	display: block !important;
+}
+
+.card-slider-slide[data-slide-type="template"] .nested-slide-content {
+	display: none !important;
+}
+
+.card-slider-slide[data-slide-type="template"] .template-slide-content {
+	display: block !important;
+}
+
+/* 4. Continuous Marquee Linear Animation Rule */
+.elementor-container-slider-marquee > .swiper-wrapper {
+	transition-timing-function: linear !important;
+}
+
+/* Prevent marquee drag lag */
+.elementor-container-slider-marquee .swiper-slide {
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+
+/* 5. Premium Navigation Arrows Styling */
+.card-slider-container .swiper-button-prev,
+.card-slider-container .swiper-button-next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 46px;
+	height: 46px;
+	margin: 0;
+	z-index: 10;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #1a1a1a;
+	background-color: rgba(255, 255, 255, 0.9);
+	border-radius: 50%;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.card-slider-container .swiper-button-prev::after,
+.card-slider-container .swiper-button-next::after {
+	display: none !important; /* Hide Swiper default arrows */
+}
+
+.card-slider-container .swiper-button-prev svg,
+.card-slider-container .swiper-button-next svg {
+	width: 20px;
+	height: 20px;
+	transition: transform 0.3s ease;
+}
+
+/* Arrow Hover Micro-animations */
+.card-slider-container .swiper-button-prev:hover,
+.card-slider-container .swiper-button-next:hover {
+	background-color: #ffffff;
+	transform: translateY(-50%) scale(1.08);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+.card-slider-container .swiper-button-prev:hover svg {
+	transform: translateX(-2px);
+}
+
+.card-slider-container .swiper-button-next:hover svg {
+	transform: translateX(2px);
+}
+
+/* Arrow position offset */
+.card-slider-container .swiper-button-prev {
+	left: 20px;
+}
+
+.card-slider-container .swiper-button-next {
+	right: 20px;
+}
+
+/* Disabled state */
+.card-slider-container .swiper-button-prev.swiper-button-disabled,
+.card-slider-container .swiper-button-next.swiper-button-disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+/* 6. Premium Pagination Dots (Dynamic Capsule Styling) */
+.card-slider-container .swiper-pagination {
+	position: absolute;
+	bottom: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.card-slider-container .swiper-pagination-bullet {
+	width: 8px;
+	height: 8px;
+	display: inline-block;
+	border-radius: 50%;
+	background: #000000;
+	opacity: 0.25;
+	margin: 0 6px !important;
+	cursor: pointer;
+	transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Active bullet transforms into a sleek capsule shape */
+.card-slider-container .swiper-pagination-bullet-active {
+	width: 22px;
+	height: 8px;
+	border-radius: 4px;
+	background: #0073aa; /* Default active color - overridden by widget settings */
+	opacity: 1;
+}
+
+/* 7. Scrollbar Styling */
+.card-slider-container .swiper-scrollbar {
+	position: absolute;
+	bottom: 5px;
+	left: 5%;
+	width: 90%;
+	height: 4px;
+	background: rgba(0, 0, 0, 0.05);
+	border-radius: 2px;
+	z-index: 10;
+}
+
+.card-slider-container .swiper-scrollbar-drag {
+	background: rgba(0, 0, 0, 0.2);
+	border-radius: 2px;
+}
+
+/* Elementor Editor Drag & Drop Dropzone Fixes */
+.elementor-editor-active .card-slider-slide[data-slide-type="nested"] {
+	min-height: 100px;
+}
+
+/* Ensure the Elementor dropzone is clickable and doesn't collapse inside slide */
+.elementor-editor-active .nested-slide-content {
+	min-height: 80px;
+	border: 1px dashed rgba(0, 0, 0, 0.1);
+	border-radius: 4px;
+	padding: 5px;
+}
